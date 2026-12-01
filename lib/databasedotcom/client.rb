@@ -390,7 +390,7 @@ module Databasedotcom
     end
 
     def encode_path_with_params(path, parameters={})
-      [URI.escape(path), encode_parameters(parameters)].reject{|el| el.empty?}.join('?')
+      [URI::DEFAULT_PARSER.escape(path), encode_parameters(parameters)].reject{|el| el.empty?}.join('?')
     end
 
     def encode_parameters(parameters={})
@@ -403,7 +403,7 @@ module Databasedotcom
     end
 
     def uri_escape(str)
-      URI.escape(str.to_s, Regexp.new("[^#{URI::PATTERN::UNRESERVED}]"))
+      URI::DEFAULT_PARSER.escape(str.to_s, Regexp.new("[^#{URI::PATTERN::UNRESERVED}]"))
     end
 
     def log_response(result)
